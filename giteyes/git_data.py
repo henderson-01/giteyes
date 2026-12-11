@@ -31,7 +31,7 @@ def get_repo(path: Path | str) -> Repo:
 
 def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
     """Count commits per calendar day over the last `weeks` weeks."""
-    since = datetime.now() - timedelta(weeks=weeks)  # noqa: DTZ005
+    since = datetime.now() - timedelta(weeks=weeks)
     counts: dict[date, int] = defaultdict(int)
     for commit in repo.iter_commits(since=since.isoformat()):
         counts[commit.committed_datetime.date()] += 1
@@ -40,7 +40,7 @@ def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
 
 def build_heatmap_grid(counts: dict[date, int], weeks: int = 13) -> list[list[int]]:
     """Turn a date-to-count mapping into a `weeks` x 7 grid, Monday through Sunday."""
-    today = date.today()  # noqa: DTZ011
+    today = date.today()
     start = today - timedelta(days=today.weekday())  # most recent Monday
     grid: list[list[int]] = []
     for week_index in range(weeks - 1, -1, -1):
@@ -48,6 +48,14 @@ def build_heatmap_grid(counts: dict[date, int], weeks: int = 13) -> list[list[in
         week = [counts.get(week_start + timedelta(days=day), 0) for day in range(7)]
         grid.append(week)
     return grid
+
+
+def _first_line(message: str | bytes | None) -> str:
+    """Return the first non-empty line of a commit message, or ""."""
+    if isinstance(message, bytes):
+        message = message.decode("utf-8", errors="replace")
+    stripped = (message or "").strip()
+    return stripped.splitlines()[0] if stripped else ""
 
 
 def get_recent_commits(repo: Repo, limit: int = 12) -> list[CommitInfo]:
@@ -58,9 +66,7 @@ def get_recent_commits(repo: Repo, limit: int = 12) -> list[CommitInfo]:
         commits.append(
             CommitInfo(
                 hexsha=commit.hexsha,
-                message=(commit.message or "").strip().splitlines()[0]
-                if (commit.message or "").strip()
-                else "",
+                message=_first_line(commit.message),
                 author=commit.author.name
                 if (commit.author and commit.author.name)
                 else "unknown",
