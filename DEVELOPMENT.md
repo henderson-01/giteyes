@@ -20,8 +20,10 @@ uv run giteyes /path/to/other-repo                  # another local repo
 To test the checkout the same way end users run it, use `uvx`:
 
 ```bash
-uvx --from . giteyes ../other-repo
+uvx --no-cache --from . giteyes ../other-repo
 ```
+
+`--no-cache` makes sure uv builds the current checkout rather than reusing an earlier build.
 
 ### Running the Tests
 
