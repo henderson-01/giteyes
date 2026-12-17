@@ -29,9 +29,14 @@ def get_repo(path: Path | str) -> Repo:
         raise NotAGitRepoError(f"{path} is not a git repository") from exc
 
 
+def _local_cutoff(weeks: int, now: datetime) -> datetime:
+    """Return the local time `weeks` before `now`, with the UTC offset in effect on that date."""
+    return (now - timedelta(weeks=weeks)).astimezone()
+
+
 def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
     """Count commits per calendar day over the last `weeks` weeks."""
-    since = datetime.now().astimezone() - timedelta(weeks=weeks)
+    since = _local_cutoff(weeks, datetime.now())
     counts: dict[date, int] = defaultdict(int)
     for commit in repo.iter_commits(since=since.isoformat()):
         counts[commit.committed_datetime.date()] += 1

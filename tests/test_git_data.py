@@ -1,8 +1,20 @@
 from __future__ import annotations
 
+import time
+from datetime import datetime, timedelta
+
 import pytest
 
 from giteyes import git_data
+
+
+@pytest.fixture
+def new_york_timezone(monkeypatch):
+    monkeypatch.setenv("TZ", "America/New_York")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
 
 
 def test_get_repo_reads_existing_repo(git_repo):
@@ -34,6 +46,15 @@ def test_commit_heatmap_counts_one_entry_per_commit(git_repo):
     repo = git_data.get_repo(git_repo)
     counts = git_data.get_commit_heatmap(repo, weeks=3)
     assert sum(counts.values()) == 4
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="time.tzset is unavailable on this platform")
+def test_heatmap_cutoff_uses_offset_in_effect_on_cutoff_date(new_york_timezone):
+    # 13 weeks before 20 Dec 2026 is 20 Sep 2026, when New York was on daylight time (UTC-4).
+    now = datetime.fromisoformat("2026-12-20T23:30:00")
+    cutoff = git_data._local_cutoff(13, now)
+    assert cutoff.replace(tzinfo=None) == datetime.fromisoformat("2026-09-20T23:30:00")
+    assert cutoff.utcoffset() == timedelta(hours=-4)
 
 
 def test_build_heatmap_grid_has_expected_shape():
