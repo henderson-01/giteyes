@@ -2,7 +2,7 @@
 
 First off, thank you for considering contributing to **giteyes**!
 
-Whether you're fixing a bug, adding a new Textual widget, or improving the GitHub API integration, your help is appreciated. This document outlines the process for getting your local environment set up and how to submit your changes.
+Whether you're fixing a bug, adding a new Textual widget, or improving a heatmap or hotspot view, your help is appreciated. This document outlines the process for getting your local environment set up and how to submit your changes.
 
 ## 🛑 Before You Begin: Discuss Major Changes
 
@@ -38,12 +38,10 @@ You can run the dashboard using `uv run` to ensure it executes within the isolat
 # Test against the giteyes repo itself
 uv run giteyes 
 
-# Test against a remote repo
-uv run giteyes https://github.com/henderson-01/random-quotes
+# Test against another local repo
+uv run giteyes /path/to/other-repo
 
 ```
-
-*(Note: If you are testing the GitHub API mode extensively, it is highly recommended to export a `GITHUB_TOKEN` to avoid rate limits during development.)*
 
 ---
 
@@ -53,9 +51,9 @@ Before writing code, it helps to know where things live. `giteyes` separates the
 
 | Directory / File      | Purpose                                                                                                                              |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `giteyes/cli.py`      | Typer entrypoint. Parses CLI arguments and determines if the target is local or an API call.                                         |
+| `giteyes/cli.py`      | Typer entrypoint. Parses CLI arguments and opens the target as a local git repository.                                               |
 | `giteyes/app.py`      | The main Textual UI application that wires the data sources to the widgets.                                                          |
-| `giteyes/sources/`    | Contains the `DataSource` interface. All new data gathering must implement this interface via `LocalGitSource` or `GitHubApiSource`. |
+| `giteyes/sources/`    | Contains the `DataSource` interface. All new data gathering must implement this interface via `LocalGitSource`.                     |
 | `giteyes/git_data.py` | Pure data processing functions. Decoupled from the UI to ensure easy testing.                                                        |
 | `giteyes/widgets/`    | Individual Textual components (e.g., heatmap, commit tables). Keep these focused on rendering a single piece of data.                |
 
@@ -93,7 +91,7 @@ uv run pytest
 
 * **No global system changes:** Tests that require a git repository use scripted, throwaway git repos with dated commits (check `tests/conftest.py`). Do not write tests that depend on the developer's global git config or local filesystem state.
 * **Headless UI Testing:** Textual UI components are tested headlessly using `App.run_test()`. This ensures the UI renders correctly in CI environments without needing an actual terminal.
-* **Mock the Network:** Any tests targeting `GitHubApiSource` must use the mocked session. Do not write tests that make live calls to the GitHub REST API, as this will cause CI failures due to rate limiting.
+* **No Network Calls:** giteyes is local-only. Tests should never need network access.
 
 ---
 
@@ -101,7 +99,7 @@ uv run pytest
 
 To maintain the quality and stability of `giteyes`, all Pull Requests must adhere to the following requirements:
 
-1. **Fork and branch:** Fork the repository and create a new branch from `main` (e.g., `feature/add-new-widget` or `fix/api-rate-limit-bug`).
+1. **Fork and branch:** Fork the repository and create a new branch from `main` (e.g., `feature/add-new-widget` or `fix/commit-table-sorting`).
 2. **Keep it focused:** Try to keep your PR scoped to a single feature or bug fix.
 3. **Write tests:** If you are adding a new feature or fixing a bug, please include tests that cover the new behavior.
 4. **Run the suite (Mandatory):** Ensure all tests pass locally by running `uv run pytest`. PRs with failing tests will not be reviewed or merged.
