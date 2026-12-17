@@ -31,7 +31,7 @@ def get_repo(path: Path | str) -> Repo:
 
 def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
     """Count commits per calendar day over the last `weeks` weeks."""
-    since = datetime.now() - timedelta(weeks=weeks)
+    since = datetime.now().astimezone() - timedelta(weeks=weeks)
     counts: dict[date, int] = defaultdict(int)
     for commit in repo.iter_commits(since=since.isoformat()):
         counts[commit.committed_datetime.date()] += 1
@@ -40,7 +40,7 @@ def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
 
 def build_heatmap_grid(counts: dict[date, int], weeks: int = 13) -> list[list[int]]:
     """Turn a date-to-count mapping into a `weeks` x 7 grid, Monday through Sunday."""
-    today = date.today()
+    today = datetime.now().astimezone().date()
     start = today - timedelta(days=today.weekday())  # most recent Monday
     grid: list[list[int]] = []
     for week_index in range(weeks - 1, -1, -1):
