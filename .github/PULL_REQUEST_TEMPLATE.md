@@ -20,4 +20,4 @@
 - [ ] I have run `uv run pytest` and **ALL TESTS PASS** locally.
 - [ ] I have manually verified the app still launches successfully via `uv run giteyes`.
 - [ ] If I added a new feature or fixed a bug, I have added accompanying tests.
-- [ ] I have not introduced any network calls within the test suite.
+- [ ] I have not added any network access to giteyes.
