@@ -17,11 +17,7 @@ from .widgets.hotspots import HotspotBars
 
 
 class GiteyesApp(App):
-    """A terminal dashboard summarizing activity in a git repository.
-
-    Works the same whether `source` is a local repo on disk or the GitHub
-    API — the app only ever talks to the DataSource interface.
-    """
+    """A terminal dashboard summarizing activity in a git repository."""
 
     CSS_PATH = "app.tcss"
     BINDINGS: ClassVar[list[BindingType]] = [
