@@ -2,7 +2,10 @@
 
 A terminal dashboard for exploring git commit activity: heatmaps, recent commits, contributor rankings, and file churn hotspots. Select a commit and the dashboard updates live.
 
-giteyes reads the `.git` folder of a repository on your machine. It needs no API keys and no network access.
+giteyes reads the `.git` folder of a repository on your machine. It needs no API keys and never contacts a remote.
+
+> [!NOTE]
+> Partial clones (`git clone --filter=...`) aren't supported, because Git fetches their missing data from the network. Use a full clone instead.
 
 ![Dashboard](images/Screenshot-Local.png)
 

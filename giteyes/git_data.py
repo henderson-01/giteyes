@@ -21,12 +21,31 @@ class NotAGitRepoError(Exception):
     """Raised when the given path is not inside a git repository."""
 
 
+class PartialCloneError(Exception):
+    """Raised for partial clones, which fetch missing data from the network."""
+
+
+def _is_partial_clone(repo: Repo) -> bool:
+    with repo.config_reader() as reader:
+        return any(
+            section.startswith("remote ")
+            and (reader.has_option(section, "promisor") or reader.has_option(section, "partialclonefilter"))
+            for section in reader.sections()
+        )
+
+
 def get_repo(path: Path | str) -> Repo:
     """Open the git repository containing `path`."""
     try:
-        return Repo(Path(path), search_parent_directories=True)
+        repo = Repo(Path(path), search_parent_directories=True)
     except (InvalidGitRepositoryError, NoSuchPathError) as exc:
         raise NotAGitRepoError(f"{path} is not a git repository") from exc
+    if _is_partial_clone(repo):
+        raise PartialCloneError(
+            f"{path} is a partial clone. giteyes needs a full clone, because Git would "
+            "fetch missing data from the remote. Clone the repository without --filter."
+        )
+    return repo
 
 
 def _local_cutoff(weeks: int, now: datetime) -> datetime:

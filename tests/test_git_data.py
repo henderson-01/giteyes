@@ -27,6 +27,12 @@ def test_get_repo_rejects_non_git_directory(tmp_path):
         git_data.get_repo(tmp_path)
 
 
+def test_get_repo_rejects_partial_clone(git_repo):
+    git_data.get_repo(git_repo).git.config("remote.origin.partialclonefilter", "blob:none")
+    with pytest.raises(git_data.PartialCloneError):
+        git_data.get_repo(git_repo)
+
+
 def test_get_recent_commits_returns_newest_first(git_repo):
     repo = git_data.get_repo(git_repo)
     commits = git_data.get_recent_commits(repo, limit=10)

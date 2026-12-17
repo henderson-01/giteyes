@@ -11,7 +11,7 @@ Currently, only the latest release of `giteyes` receives security updates.
 
 ## Reporting a Vulnerability
 
-giteyes is a local-only tool. It makes no network calls and handles no credentials, so reports should focus on how it reads local repositories or displays terminal output.
+giteyes is a local-only tool. It makes no network calls, never contacts a remote (partial clones are rejected, since Git would otherwise fetch missing data), and handles no credentials. Reports should focus on how it reads local repositories or displays terminal output.
 
 Please do **not** report security vulnerabilities through public GitHub issues. 
 

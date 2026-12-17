@@ -73,7 +73,7 @@ class GiteyesApp(App):
             recent_commits = self.source.get_recent_commits(limit=12)
             hotspots_data = self.source.get_churn_hotspots(limit=6)
             contributors_data = self.source.get_contributors(limit=8)
-        except Exception as exc:  # Keep transient API/network errors from crashing the app.  # noqa: BLE001
+        except Exception as exc:  # Keep unexpected errors from crashing the app.  # noqa: BLE001
             self.notify(str(exc), severity="error", timeout=8)
             return
 

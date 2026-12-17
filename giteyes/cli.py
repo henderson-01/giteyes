@@ -42,7 +42,7 @@ def main(
     """Launch the Giteyes dashboard for a local git repository."""
     try:
         source = LocalGitSource(Path(target))
-    except git_data.NotAGitRepoError as exc:
+    except (git_data.NotAGitRepoError, git_data.PartialCloneError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED)
         raise typer.Exit(code=1) from exc
 
