@@ -1,19 +1,16 @@
 [project]
 name = "giteyes"
 version = "0.2.0"
-description = "A terminal dashboard for exploring git commit activity, locally or via the GitHub API."
+description = "A terminal dashboard for exploring git commit activity in local repositories."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "henderson-01" }]
 dependencies = [
     "textual>=0.58",
     "gitpython>=3.2.1",
-    "typer>=0.29.1",
-    "rich>=13.7",
-    "requests>=2.33.1",
-    "urllib3>=2.8.0",
-    "certifi==2026.11.20",
+    "typer>=0.29.4",
+    "rich>=13.7"
 ]
 
 [project.urls]

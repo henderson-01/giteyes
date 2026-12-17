@@ -1,9 +1,7 @@
 """Data source abstraction.
 
-The dashboard doesn't care whether its data comes from a local `.git`
-directory or the GitHub API — it just needs something that can answer these
-four questions. `LocalGitSource` and `GitHubApiSource` both implement this
-shape, so `app.py` and the widgets are written once and work with either.
+The dashboard doesn't care where its data comes from; it just needs something
+that can answer these questions. `LocalGitSource` is the current implementation.
 """
 
 from __future__ import annotations

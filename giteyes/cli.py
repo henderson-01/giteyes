@@ -1,4 +1,4 @@
-"""Command-line entrypoint: `giteyes [PATH-OR-GITHUB-REPO]`."""
+"""Command-line entrypoint: `giteyes [PATH]`."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ import typer
 
 from . import git_data
 from .app import GiteyesApp
-from .sources.github_api import GitHubApiError, GitHubApiSource, parse_github_spec
 from .sources.local import LocalGitSource
 
 app = typer.Typer(add_completion=False, help="A terminal dashboard for git activity.")
@@ -30,13 +29,7 @@ def _version_callback(show_version: bool) -> None:
 def main(
     target: str = typer.Argument(
         ".",
-        help="A local path, or a GitHub repo (owner/repo, a github.com URL, or a git@ URL).",
-    ),
-    token: str | None = typer.Option(
-        None,
-        "--token",
-        envvar="GITHUB_TOKEN",
-        help="GitHub token for the GitHub API mode (raises the rate limit from 60 to 5,000/hour).",
+        help="Path to a local git repository.",
     ),
     _version_: bool = typer.Option(
         False,
@@ -46,29 +39,12 @@ def main(
         help="Show the version and exit.",
     ),
 ) -> None:
-    """Launch the Giteyes dashboard for a local repo or a GitHub repo reference.
-
-    Local paths are checked first, so a directory named e.g. "octocat/hello"
-    is never mistaken for a GitHub reference — only strings that don't exist
-    on disk are parsed as owner/repo.
-    """
-    local_path = Path(target)
-    github_spec = None if local_path.exists() else parse_github_spec(target)
-
-    if github_spec:
-        owner, repo = github_spec
-        source = GitHubApiSource(owner, repo, token=token)
-        try:
-            source.verify_repo_exists()
-        except GitHubApiError as exc:
-            typer.secho(str(exc), fg=typer.colors.RED)
-            raise typer.Exit(code=1) from exc
-    else:
-        try:
-            source = LocalGitSource(local_path)
-        except git_data.NotAGitRepoError as exc:
-            typer.secho(str(exc), fg=typer.colors.RED)
-            raise typer.Exit(code=1) from exc
+    """Launch the Giteyes dashboard for a local git repository."""
+    try:
+        source = LocalGitSource(Path(target))
+    except (git_data.NotAGitRepoError, git_data.PartialCloneError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED)
+        raise typer.Exit(code=1) from exc
 
     GiteyesApp(source, weeks=13).run()
 

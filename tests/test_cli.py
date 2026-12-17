@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from git import Repo
 from typer.testing import CliRunner
 
 from giteyes.cli import app
@@ -19,11 +20,14 @@ def test_rejects_non_git_directory(tmp_path):
     assert "not a git repository" in result.stdout
 
 
-def test_target_missing_on_disk_routes_to_github_source(monkeypatch, tmp_path):
-    # Run from an empty tmp dir so "octocat/Hello-World" can't resolve to a real local path.
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("giteyes.cli.GitHubApiSource.verify_repo_exists", lambda self: None)
-    monkeypatch.setattr("giteyes.cli.GiteyesApp.run", lambda self: None)
+def test_partial_clone_is_reported_as_error(git_repo):
+    Repo(git_repo).git.config("remote.origin.promisor", "true")
+    result = runner.invoke(app, [str(git_repo)])
+    assert result.exit_code == 1
+    assert "partial clone" in result.stdout
 
-    result = runner.invoke(app, ["octocat/Hello-World"])
-    assert result.exit_code == 0
+
+def test_missing_path_is_reported_as_error(tmp_path):
+    result = runner.invoke(app, [str(tmp_path / "does-not-exist")])
+    assert result.exit_code == 1
+    assert "is not a git repository" in result.stdout

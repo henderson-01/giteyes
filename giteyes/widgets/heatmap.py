@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 from rich.text import Text
 from textual import events
@@ -64,7 +64,7 @@ class CommitHeatmap(Static):
         (git_data.build_heatmap_grid): the last column is the current week,
         and day 0 is Monday.
         """
-        today = datetime.now(timezone.utc).date()
+        today = datetime.now(UTC).date()
         this_monday = today - timedelta(days=today.weekday())
         weeks_back = (len(self.grid) - 1) - week_col
         week_start = this_monday - timedelta(weeks=weeks_back)

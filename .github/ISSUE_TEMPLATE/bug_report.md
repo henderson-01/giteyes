@@ -34,7 +34,7 @@ assignees: ''
 - **Terminal Emulator:** <!-- e.g., iTerm2, Kitty, Windows Terminal, GNOME Terminal -->
 - **Python Version:** <!-- e.g., 3.10.12 -->
 - **`giteyes` Version:** <!-- e.g., 0.2.0 (Run `giteyes --version` if applicable, or mention if running from main) -->
-- **Execution Mode:** <!-- Are you viewing a local git repository or using the GitHub API? -->
+
 
 ## Additional Context
 <!-- Add any other context about the problem here. -->

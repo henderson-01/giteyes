@@ -21,17 +21,41 @@ class NotAGitRepoError(Exception):
     """Raised when the given path is not inside a git repository."""
 
 
+class PartialCloneError(Exception):
+    """Raised for partial clones, which fetch missing data from the network."""
+
+
+def _is_partial_clone(repo: Repo) -> bool:
+    with repo.config_reader() as reader:
+        return any(
+            section.startswith("remote ")
+            and (reader.has_option(section, "promisor") or reader.has_option(section, "partialclonefilter"))
+            for section in reader.sections()
+        )
+
+
 def get_repo(path: Path | str) -> Repo:
     """Open the git repository containing `path`."""
     try:
-        return Repo(Path(path), search_parent_directories=True)
+        repo = Repo(Path(path), search_parent_directories=True)
     except (InvalidGitRepositoryError, NoSuchPathError) as exc:
         raise NotAGitRepoError(f"{path} is not a git repository") from exc
+    if _is_partial_clone(repo):
+        raise PartialCloneError(
+            f"{path} is a partial clone. giteyes needs a full clone, because Git would "
+            "fetch missing data from the remote. Clone the repository without --filter."
+        )
+    return repo
+
+
+def _local_cutoff(weeks: int, now: datetime) -> datetime:
+    """Return the local time `weeks` before `now`, with the UTC offset in effect on that date."""
+    return (now - timedelta(weeks=weeks)).astimezone()
 
 
 def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
     """Count commits per calendar day over the last `weeks` weeks."""
-    since = datetime.now() - timedelta(weeks=weeks)
+    since = _local_cutoff(weeks, datetime.now())
     counts: dict[date, int] = defaultdict(int)
     for commit in repo.iter_commits(since=since.isoformat()):
         counts[commit.committed_datetime.date()] += 1
@@ -40,7 +64,7 @@ def get_commit_heatmap(repo: Repo, weeks: int = 13) -> dict[date, int]:
 
 def build_heatmap_grid(counts: dict[date, int], weeks: int = 13) -> list[list[int]]:
     """Turn a date-to-count mapping into a `weeks` x 7 grid, Monday through Sunday."""
-    today = date.today()
+    today = datetime.now().astimezone().date()
     start = today - timedelta(days=today.weekday())  # most recent Monday
     grid: list[list[int]] = []
     for week_index in range(weeks - 1, -1, -1):
