@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 import pytest
+from textual import events
 
 from giteyes.widgets.heatmap import CELL_WIDTH, CommitHeatmap
 
@@ -40,11 +41,12 @@ async def test_hovering_a_square_sets_a_tooltip_with_date_and_count():
     async with app.run_test() as pilot:
         # Column 1 (second week), row 0 (Monday) -> x = 1 * CELL_WIDTH, y = 0
         await pilot.hover(heatmap, offset=(CELL_WIDTH, 0))
-        assert heatmap.tooltip is not None
-        assert "5 commits" in heatmap.tooltip
+        tooltip = heatmap.tooltip
+        assert isinstance(tooltip, str)
+        assert "5 commits" in tooltip
 
         expected_date = heatmap._date_for_cell(week_col=1, day_row=0)
-        assert f"{expected_date:%a %d %b %Y}" in heatmap.tooltip
+        assert f"{expected_date:%a %d %b %Y}" in tooltip
 
 
 @pytest.mark.asyncio
@@ -61,9 +63,10 @@ async def test_hovering_a_single_commit_uses_singular_wording():
     app = _HarnessApp()
     async with app.run_test() as pilot:
         await pilot.hover(heatmap, offset=(0, 0))
-        assert heatmap.tooltip is not None
-        assert "1 commit" in heatmap.tooltip
-        assert "1 commits" not in heatmap.tooltip
+        tooltip = heatmap.tooltip
+        assert isinstance(tooltip, str)
+        assert "1 commit" in tooltip
+        assert "1 commits" not in tooltip
 
 
 @pytest.mark.asyncio
@@ -82,5 +85,5 @@ async def test_leaving_the_widget_clears_the_tooltip():
         await pilot.hover(heatmap, offset=(0, 0))
         assert heatmap.tooltip is not None
 
-        heatmap.on_leave(None)
+        heatmap.on_leave(events.Leave(heatmap))
         assert heatmap.tooltip is None
