@@ -1,128 +1,58 @@
-# Contributor Covenant Code of Conduct
+# Contributor Code of Conduct
 
-## Our Pledge
+## Our Commitment
 
-We as members, contributors, and leaders pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body
-size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
-nationality, personal appearance, race, caste, color, religion, or sexual
-identity and orientation.
+We are committed to maintaining a welcoming, respectful and inclusive environment for everyone who participates in this project.
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+Everyone involved is expected to treat others with courtesy, act in good faith, and contribute constructively, regardless of their background, identity, experience or perspective.
 
-## Our Standards
+## Expected Behavior
 
-Examples of behavior that contributes to a positive environment for our
-community include:
+We expect all community members to:
 
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes,
-  and learning from the experience
-* Focusing on what is best not just for us as individuals, but for the overall
-  community
+- Be respectful, considerate and professional.
+- Welcome different perspectives and constructive criticism.
+- Focus discussions on ideas, contributions and solutions rather than individuals.
+- Accept feedback gracefully and take responsibility for mistakes.
+- Help maintain an environment where everyone can participate comfortably.
 
-Examples of unacceptable behavior include:
+The following behaviors are not acceptable:
 
-* The use of sexualized language or imagery, and sexual attention or advances of
-  any kind
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email address,
-  without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
-  professional setting
-
-## Enforcement Responsibilities
-
-Community leaders are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in
-response to any behavior that they deem inappropriate, threatening, offensive,
-or harmful.
-
-Community leaders have the right and responsibility to remove, edit, or reject
-comments, commits, code, wiki edits, issues, and other contributions that are
-not aligned to this Code of Conduct, and will communicate reasons for moderation
-decisions when appropriate.
+- Harassment, discrimination, intimidation or personal attacks.
+- Offensive, abusive or deliberately inflammatory language.
+- Unwelcome sexual attention or inappropriate sexualized content.
+- Trolling, persistent disruption or deliberate hostility.
+- Sharing private or personal information without consent.
+- Any other behavior that undermines the safety or integrity of the community.
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, and also applies when
-an individual is officially representing the community in public spaces.
-Examples of representing our community include using an official e-mail address,
-posting via an official social media account, or acting as an appointed
-representative at an online or offline event.
+This Code of Conduct applies to all project spaces, including repositories, issue trackers, discussions, communication channels and community events.
+
+It also applies when individuals represent the project in public or professional settings.
+
+## Reporting Concerns
+
+If you experience or witness behavior that violates this Code of Conduct, please report it to the project maintainers through GitHub's reporting tools.
+
+Reports will be handled as promptly and fairly as possible. Information will be treated confidentially and shared only where necessary to investigate and address the issue.
+
+Retaliation against anyone who raises a concern in good faith will not be tolerated.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported directly to the repository maintainers using GitHub's built-in reporting tools.
+Project maintainers are responsible for interpreting and enforcing this Code of Conduct.
 
-To report a violation, click the **...** icon in the top-right corner of the offending comment, issue, or pull request, select **Report content**, and choose **Report to repository admins**.
+Depending on the nature and severity of a violation, action may include:
 
-All complaints will be reviewed and investigated promptly and fairly, and all community leaders are obligated to respect the privacy and security of the reporter of any incident.
+1. **Warning:** A private explanation of the behavior and expectations for improvement.
+2. **Temporary restriction:** Limited access to project spaces or communication channels.
+3. **Permanent removal:** Revocation of participation rights and access to project spaces.
 
-## Enforcement Guidelines
+Maintainers may take immediate action in serious cases without issuing prior warnings.
 
-Community leaders will follow these Community Impact Guidelines in determining
-the consequences for any action they deem in violation of this Code of Conduct:
+Enforcement decisions will be proportionate to the circumstances, taking into account the severity, frequency and impact of the behavior.
 
-### 1. Correction
+## Acknowledgement
 
-**Community Impact**: Use of inappropriate language or other behavior deemed
-unprofessional or unwelcome in the community.
-
-**Consequence**: A private warning from community leaders (via GitHub issue, discussion, or other available channels), providing clarity around the nature of the violation and an explanation of why the behavior was inappropriate. A public apology may be requested.
-
-### 2. Warning
-
-**Community Impact**: A violation through a single incident or series of
-actions.
-
-**Consequence**: A warning with consequences for continued behavior. No
-interaction with the people involved, including unsolicited interaction with
-those enforcing the Code of Conduct, for a specified period of time. This
-includes avoiding interactions in community spaces as well as external channels
-like social media. Violating these terms may lead to a temporary or permanent
-ban.
-
-### 3. Temporary Ban
-
-**Community Impact**: A serious violation of community standards, including
-sustained inappropriate behavior.
-
-**Consequence**: A temporary ban from any sort of interaction or public
-communication with the community for a specified period of time. No public or
-private interaction with the people involved, including unsolicited interaction
-with those enforcing the Code of Conduct, is allowed during this period.
-Violating these terms may lead to a permanent ban.
-
-### 4. Permanent Ban
-
-**Community Impact**: Demonstrating a pattern of violation of community
-standards, including sustained inappropriate behavior, harassment of an
-individual, or aggression toward or disparagement of classes of individuals.
-
-**Consequence**: A permanent ban from any sort of public interaction within the
-community.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.1, available at
-[https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
-
-Community Impact Guidelines were inspired by
-[Mozilla's code of conduct enforcement ladder][mozilla coc].
-
-For answers to common questions about this code of conduct, see the FAQ at
-[https://www.contributor-covenant.org/faq][faq]. Translations are available at
-[https://www.contributor-covenant.org/translations][translations].
-
-[homepage]: https://www.contributor-covenant.org
-[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
-[mozilla coc]: https://github.com/mozilla/diversity
-[faq]: https://www.contributor-covenant.org/faq
-[translations]: https://www.contributor-covenant.org/translations
+By participating in this project, you agree to abide by this Code of Conduct and help maintain a respectful and constructive community.
